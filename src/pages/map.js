@@ -17,7 +17,7 @@ const LAYERS = {
 };
 
 const POINTS = [
-  { id: 'shanyraq', layer: 'stage', x: 505, y: 330, node: 'NW', name: 'Шаңырақ', sub: 'Крытый зал, 312 мест', glyph: 'Ш' },
+  { id: 'shanyraq', layer: 'stage', x: 505, y: 330, node: 'NW', name: 'Шаңырақ', sub: 'Крытый зал, 324 места', glyph: 'Ш' },
   { id: 'kokzhiek', layer: 'stage', x: 1250, y: 520, node: 'E', name: 'Көкжиек', sub: 'Главная сцена у воды', glyph: 'К' },
   { id: 'tal', layer: 'stage', x: 330, y: 575, node: 'WW', name: 'Тал', sub: 'Шатёр в ивняке', glyph: 'Т' },
   { id: 'oshaq', layer: 'stage', x: 900, y: 575, node: 'C', name: 'Ошақ', sub: 'Мастерские у очага', glyph: 'О' },

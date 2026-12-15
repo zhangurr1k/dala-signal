@@ -26,7 +26,7 @@ export const TRACKS = {
 };
 
 export const STAGES = [
-  { id: 'shanyraq', name: 'Шаңырақ', kind: 'Крытый зал, 312 мест по билетам', note: 'Лекции днём, акустика вечером', track: 'ideas' },
+  { id: 'shanyraq', name: 'Шаңырақ', kind: 'Крытый зал, 324 места по билетам', note: 'Лекции днём, акустика вечером', track: 'ideas' },
   { id: 'kokzhiek', name: 'Көкжиек', kind: 'Главная open-air сцена', note: 'Концерты с 17:00 до часу ночи', track: 'sound' },
   { id: 'tal', name: 'Тал', kind: 'Шатёр у ивняка, 180 мест', note: 'Дискуссии и короткие доклады', track: 'ideas' },
   { id: 'oshaq', name: 'Ошақ', kind: 'Мастерские у очага', note: 'Ремёсла днём, ночные сеты у огня', track: 'craft' },
