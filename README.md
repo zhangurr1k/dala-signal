@@ -3,7 +3,7 @@
 Сайт вымышленного фестиваля идей, звука и ремёсел на острове посреди Есиля (Астана, 18–20 июня 2027).
 Шесть страниц, общая дизайн-система, всё работает в браузере без сервера.
 
-**Сайт:** https://zhangurr1k.github.io/dala-signal/
+**Сайт:** https://zhangurr1k.github.io/dala-signal/ (зеркало: https://fassklad.kz/s/dalasignal/)
 **Код:** https://github.com/zhangurr1k/dala-signal
 
 ![Главная — компьютер](docs/screenshots/desktop-index.png)
@@ -59,7 +59,8 @@ node tests/readme-shots.mjs       # скриншоты для README
 ## Публикация
 
 ```bash
-npm run deploy       # сборка → ветка gh-pages → GitHub Pages
+npm run deploy         # сборка → ветка gh-pages → GitHub Pages
+npm run deploy:server  # сборка → свой сервер, https://fassklad.kz/s/dalasignal/
 ```
 
 ## Устройство проекта
