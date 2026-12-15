@@ -8,6 +8,11 @@
 
 ![Главная — компьютер](docs/screenshots/desktop-index.png)
 
+| Участники | Карта | Места | Билеты |
+|---|---|---|---|
+| ![](docs/screenshots/desktop-lineup.png) | ![](docs/screenshots/desktop-map.png) | ![](docs/screenshots/desktop-seats.png) | ![](docs/screenshots/desktop-tickets.png) |
+| ![](docs/screenshots/mobile-lineup.png) | ![](docs/screenshots/mobile-map.png) | ![](docs/screenshots/mobile-seats.png) | ![](docs/screenshots/mobile-tickets.png) |
+
 ## Страницы
 
 | № | Страница | Что умеет |
