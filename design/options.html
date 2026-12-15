@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>DALA SIGNAL — варианты дизайна</title>
+<style>
+  @font-face { font-family: 'Unb'; src: url('../node_modules/@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2') format('woff2'); font-weight: 200 900; unicode-range: U+0400-04FF; }
+  @font-face { font-family: 'Unb'; src: url('../node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; unicode-range: U+0000-00FF, U+2000-206F, U+20B8; }
+  @font-face { font-family: 'Unb'; src: url('../node_modules/@fontsource-variable/unbounded/files/unbounded-cyrillic-ext-wght-normal.woff2') format('woff2'); font-weight: 200 900; unicode-range: U+0460-052F; }
+  @font-face { font-family: 'Ons'; src: url('../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0400-04FF; }
+  @font-face { font-family: 'Ons'; src: url('../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F, U+20B8; }
+  @font-face { font-family: 'Ons'; src: url('../node_modules/@fontsource-variable/onest/files/onest-cyrillic-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0460-052F; }
+  @font-face { font-family: 'Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0400-04FF; }
+  @font-face { font-family: 'Mono'; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Ons', sans-serif; }
+  .mock { width: 1440px; height: 900px; position: relative; overflow: hidden; }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 68px; display: flex; align-items: center; gap: 28px; padding: 0 96px; z-index: 3; }
+  .bar .logo { font-family: 'Unb'; font-weight: 700; font-size: 15px; letter-spacing: .04em; }
+  .bar nav { margin-left: auto; display: flex; gap: 26px; font-size: 14.5px; }
+  .bar nav b { font-weight: 500; }
+  .bar .pill { border: 1px solid currentColor; border-radius: 99px; padding: 8px 14px; font-family: 'Mono'; font-size: 12px; opacity: .85; }
+  .in { position: absolute; left: 96px; right: 96px; top: 68px; bottom: 0; z-index: 2; }
+  .eyebrow { font-family: 'Mono'; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; margin-top: 70px; }
+  h1 { font-family: 'Unb'; font-weight: 800; margin: 0; line-height: .8; letter-spacing: -.065em; }
+  .facts { display: flex; gap: 56px; }
+  .facts dt { font-family: 'Mono'; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 4px; }
+  .facts dd { margin: 0; font-family: 'Unb'; font-weight: 500; font-size: 21px; letter-spacing: -.01em; }
+  .btns { display: flex; gap: 12px; margin-top: 26px; }
+  .btn { height: 48px; padding: 0 22px; display: inline-flex; align-items: center; font-weight: 600; font-size: 15.5px; }
+  .tag { position: absolute; right: 24px; bottom: 20px; z-index: 5; font-family: 'Mono'; font-size: 13px; padding: 8px 12px; letter-spacing: .06em; }
+
+  /* ── 1. Дневная степь ───────────────────────── */
+  .day { background: #f1e5c8; color: #17130d; }
+  .day .sky { position: absolute; inset: 0 0 38% 0; background: linear-gradient(#a9cfe3 0%, #cfe1dd 55%, #f1e5c8 100%); }
+  .day .sun { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: #f6c12c; right: 210px; top: 250px; box-shadow: 0 0 0 26px rgba(246,193,44,.25), 0 0 0 60px rgba(246,193,44,.12); }
+  .day .land { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: #f1e5c8; }
+  .day .land svg { width: 100%; height: 100%; }
+  .day .bar { border-bottom: 1.5px solid #17130d; }
+  .day nav .cur { border-bottom: 2.5px solid #1f4fd8; padding-bottom: 4px; }
+  .day h1 { font-size: 214px; margin-top: 40px; }
+  .day h1 .s { color: #1f4fd8; display: block; padding-left: .55em; }
+  .day h1 .y { font-size: .26em; color: #17130d; vertical-align: top; letter-spacing: -.02em; }
+  .day .facts { position: absolute; bottom: 120px; }
+  .day .facts dd.cd { color: #1f4fd8; }
+  .day .btns { position: absolute; bottom: 40px; }
+  .day .btn.p { background: #17130d; color: #f1e5c8; box-shadow: 5px 5px 0 #1f4fd8; }
+  .day .btn.g { border: 1.5px solid #17130d; }
+  .day .stamp { position: absolute; right: 96px; bottom: 60px; width: 170px; height: 170px; border-radius: 50%; border: 2px solid #17130d; display: grid; place-items: center; text-align: center; font-family: 'Unb'; font-weight: 700; font-size: 15px; line-height: 1.15; transform: rotate(-12deg); background: #f1e5c8; }
+  .day .stamp small { display: block; font-family: 'Mono'; font-weight: 400; font-size: 10px; letter-spacing: .12em; margin-top: 6px; }
+  .day .tag { background: #17130d; color: #f1e5c8; }
+
+  /* ── 2. Орнамент ───────────────────────────── */
+  .orn { background: #0d1d3a; color: #f3e6c4; }
+  .orn .frame { position: absolute; inset: 92px 56px 32px; border: 1.5px solid #d4a84b; z-index: 1; }
+  .orn .frame::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(212,168,75,.4); }
+  .orn .band { position: absolute; left: 56px; right: 56px; height: 46px; z-index: 1; }
+  .orn .band.t { top: 100px; } .orn .band.b { bottom: 40px; }
+  .orn .bar { border-bottom: 1px solid rgba(212,168,75,.45); }
+  .orn .bar .logo, .orn nav .cur { color: #d4a84b; }
+  .orn .in { left: 130px; right: 130px; text-align: center; }
+  .orn .eyebrow { margin-top: 150px; color: #d4a84b; }
+  .orn h1 { font-size: 178px; margin-top: 46px; color: #f3e6c4; }
+  .orn h1 .s { display: block; color: #d4a84b; font-size: .9em; }
+  .orn .rosette { position: absolute; left: 50%; top: 420px; transform: translate(-50%, -50%); width: 520px; height: 520px; opacity: .14; z-index: 0; }
+  .orn .facts { justify-content: center; margin-top: 60px; }
+  .orn .facts dt { color: #d4a84b; opacity: .9; }
+  .orn .btns { justify-content: center; }
+  .orn .btn.p { background: #d4a84b; color: #0d1d3a; }
+  .orn .btn.g { border: 1px solid #d4a84b; color: #d4a84b; }
+  .orn .tag { background: #d4a84b; color: #0d1d3a; }
+
+  /* ── 3. Неон / рейв ────────────────────────── */
+  .neo { background: #050506; color: #f4f4f4; }
+  .neo .floor { position: absolute; left: -30%; right: -30%; bottom: -4%; height: 62%; transform: perspective(500px) rotateX(62deg); transform-origin: bottom;
+    background-image: linear-gradient(#c6ff00 1.5px, transparent 1.5px), linear-gradient(90deg, #c6ff00 1.5px, transparent 1.5px); background-size: 90px 90px; opacity: .8;
+    -webkit-mask: linear-gradient(transparent 10%, #000 70%); mask: linear-gradient(transparent 10%, #000 70%); }
+  .neo .glow { position: absolute; width: 900px; height: 500px; left: 50%; top: 52%; transform: translate(-50%,-50%); background: radial-gradient(closest-side, rgba(255,46,147,.45), transparent); filter: blur(10px); }
+  .neo .scan { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(255,255,255,.035) 3px 4px); z-index: 4; pointer-events: none; }
+  .neo .bar { border-bottom: 1px solid #222; }
+  .neo .bar .logo { color: #c6ff00; }
+  .neo nav .cur { color: #ff2e93; }
+  .neo .eyebrow { color: #c6ff00; margin-top: 74px; }
+  .neo .eyebrow::before { content: '● REC  '; color: #ff2e93; }
+  .neo h1 { font-size: 220px; margin-top: 40px; color: #fff; text-shadow: -6px 0 #ff2e93, 6px 0 #c6ff00; }
+  .neo h1 .s { display: block; color: transparent; -webkit-text-stroke: 0; color: #c6ff00; text-shadow: 7px 7px 0 #ff2e93; padding-left: .3em; }
+  .neo .facts { position: absolute; bottom: 118px; }
+  .neo .facts dd { font-family: 'Mono'; font-weight: 400; font-size: 22px; }
+  .neo .facts dd.cd { color: #c6ff00; text-shadow: 0 0 14px rgba(198,255,0,.7); }
+  .neo .btns { position: absolute; bottom: 40px; }
+  .neo .btn.p { background: #ff2e93; color: #050506; box-shadow: 0 0 28px rgba(255,46,147,.65); }
+  .neo .btn.g { border: 1px solid #c6ff00; color: #c6ff00; }
+  .neo .sticker { position: absolute; right: 96px; top: 150px; background: #c6ff00; color: #050506; font-family: 'Unb'; font-weight: 800; font-size: 22px; padding: 14px 18px; transform: rotate(8deg); line-height: 1.05; }
+  .neo .sticker small { display: block; font-family: 'Mono'; font-weight: 400; font-size: 11px; margin-top: 4px; }
+  .neo .tag { background: #c6ff00; color: #050506; }
+</style>
+</head>
+<body>
+
+<!-- 1. ДНЕВНАЯ СТЕПЬ -->
+<section class="mock day" id="day">
+  <div class="sky"></div>
+  <div class="sun"></div>
+  <div class="land"><svg viewBox="0 0 1440 342" preserveAspectRatio="none">
+    <rect width="1440" height="342" fill="#f1e5c8"/>
+    <path d="M0 6 C 200 0 360 14 560 8 S 1000 0 1440 10" stroke="#17130d" stroke-width="2" fill="none"/>
+    <g stroke="#17130d" stroke-opacity=".35" fill="none">
+      <path d="M0 40 C 300 30 500 52 800 40 S 1200 30 1440 46"/><path d="M0 80 C 260 66 560 96 860 80 S 1260 66 1440 90"/>
+      <path d="M0 132 C 300 112 520 150 840 128 S 1240 110 1440 140"/><path d="M0 200 C 280 176 540 222 880 194 S 1260 170 1440 210"/>
+      <path d="M0 280 C 300 250 560 300 900 268 S 1280 240 1440 290"/>
+    </g>
+    <g stroke="#17130d" stroke-width="1.5"><path d="M180 340 l-6 -48 M186 340 l2 -56 M192 340 l9 -44 M980 340 l-8 -60 M986 340 l3 -70 M992 340 l10 -52 M998 340 l16 -40"/></g>
+  </svg></div>
+  <header class="bar"><span class="logo">DALA SIGNAL</span><nav><b class="cur">Фестиваль</b><span>Лайн-ап</span><span>Расписание</span><span>Карта</span><span>Билеты</span><span>Мой билет</span></nav><span class="pill">★ 0</span></header>
+  <div class="in">
+    <p class="eyebrow">№ 01 · Фестиваль идей, звука и ремёсел</p>
+    <h1>DALA<span class="s">SIGNAL <span class="y">’27</span></span></h1>
+    <dl class="facts"><div><dt>Когда</dt><dd>18–20 июня 2027</dd></div><div><dt>Где</dt><dd>Остров Жасыл, Астана</dd></div><div><dt>До открытия</dt><dd class="cd">184 дня 22:51:38</dd></div></dl>
+    <div class="btns"><span class="btn p">Выбрать места</span><span class="btn g">Программа →</span></div>
+  </div>
+  <div class="stamp"><div>3 ДНЯ<br>4 СЦЕНЫ<br>32 ГОЛОСА<small>ЛЕТО · 2027</small></div></div>
+  <span class="tag">ВАРИАНТ 1 · ДНЕВНАЯ СТЕПЬ</span>
+</section>
+
+<!-- 2. ОРНАМЕНТ -->
+<section class="mock orn" id="orn">
+  <svg class="rosette" viewBox="-100 -100 200 200" aria-hidden="true">
+    <g fill="none" stroke="#d4a84b" stroke-width="2.2">
+      <g id="horn"><path d="M0 -8 C 0 -40 30 -52 44 -36 C 56 -22 40 -6 28 -14 C 20 -20 26 -30 34 -26"/><path d="M0 -8 C 0 -40 -30 -52 -44 -36 C -56 -22 -40 -6 -28 -14 C -20 -20 -26 -30 -34 -26"/></g>
+      <use href="#horn" transform="rotate(90)"/><use href="#horn" transform="rotate(180)"/><use href="#horn" transform="rotate(270)"/>
+      <circle r="8"/><circle r="70"/><circle r="78"/><circle r="94" stroke-dasharray="3 6"/>
+    </g>
+  </svg>
+  <svg class="band t" viewBox="0 0 1328 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="ram" width="92" height="46" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#d4a84b" stroke-width="2"><path d="M46 40 C 46 16 64 8 74 18 C 82 26 72 36 64 30 C 59 26 63 20 68 22"/><path d="M46 40 C 46 16 28 8 18 18 C 10 26 20 36 28 30 C 33 26 29 20 24 22"/><path d="M0 40 H92" stroke-opacity=".5"/></g>
+    </pattern></defs>
+    <rect width="1328" height="46" fill="url(#ram)"/>
+  </svg>
+  <svg class="band b" viewBox="0 0 1328 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="transform: scaleY(-1)"><rect width="1328" height="46" fill="url(#ram)"/></svg>
+  <div class="frame"></div>
+  <header class="bar"><span class="logo">DALA SIGNAL</span><nav><b class="cur">Фестиваль</b><span>Лайн-ап</span><span>Расписание</span><span>Карта</span><span>Билеты</span><span>Мой билет</span></nav><span class="pill">★ 0</span></header>
+  <div class="in">
+    <p class="eyebrow">Ұлы Дала · Фестиваль идей, звука и ремёсел</p>
+    <h1>DALA<span class="s">SIGNAL</span></h1>
+    <dl class="facts"><div><dt>Когда</dt><dd>18–20 маусым 2027</dd></div><div><dt>Где</dt><dd>Жасыл аралы, Астана</dd></div><div><dt>До открытия</dt><dd>184 күн 22:51:38</dd></div></dl>
+    <div class="btns"><span class="btn p">Выбрать места</span><span class="btn g">Программа →</span></div>
+  </div>
+  <span class="tag">ВАРИАНТ 2 · КАЗАХСКИЙ ОРНАМЕНТ</span>
+</section>
+
+<!-- 3. НЕОН / РЕЙВ -->
+<section class="mock neo" id="neo">
+  <div class="glow"></div>
+  <div class="floor"></div>
+  <header class="bar"><span class="logo">DALA//SIGNAL</span><nav><b class="cur">Фестиваль</b><span>Лайн-ап</span><span>Расписание</span><span>Карта</span><span>Билеты</span><span>Мой билет</span></nav><span class="pill">★ 0</span></header>
+  <div class="in">
+    <p class="eyebrow">Live · Astana · 18–20.06.2027</p>
+    <h1>DALA<span class="s">SIGNAL</span></h1>
+    <dl class="facts"><div><dt>Когда</dt><dd>18–20.06.2027</dd></div><div><dt>Где</dt><dd>ОСТРОВ ЖАСЫЛ</dd></div><div><dt>До старта</dt><dd class="cd">184:22:51:38</dd></div></dl>
+    <div class="btns"><span class="btn p">КУПИТЬ БИЛЕТ</span><span class="btn g">ЛАЙН-АП →</span></div>
+  </div>
+  <div class="sticker">ДО 06:00<small>НОЧЬ БЕЗ ПЕРЕРЫВА</small></div>
+  <div class="scan"></div>
+  <span class="tag">ВАРИАНТ 3 · НЕОН / РЕЙВ</span>
+</section>
+
+</body>
+</html>
