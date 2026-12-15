@@ -1,5 +1,5 @@
 /* ─────────────  Расписание  ───────────── */
-.s-bar { position: sticky; top: var(--hdr); z-index: 20; background: rgba(12, 14, 19, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.s-bar { position: sticky; top: var(--hdr); z-index: 20; background: rgba(12, 14, 19, 0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .s-days { display: grid; grid-template-columns: repeat(3, 1fr); }
 .s-day { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 18px 12px; background: none; border: 0; border-right: 1px solid var(--line); cursor: pointer; text-align: left; position: relative; color: var(--bone-3); transition: color 0.2s, background 0.2s; }
 .s-day:first-child { padding-left: 0; }
