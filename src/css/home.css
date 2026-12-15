@@ -6,7 +6,7 @@
 .hero-title .ln { display: block; }
 .hero-title .ln2 { display: flex; align-items: flex-start; gap: 0.06em; padding-left: 0.62em; }
 .hero-title .sig { color: var(--bone); }
-.hero-title .yr { font-size: 0.26em; letter-spacing: -0.02em; color: var(--ember); margin-top: 0.12em; }
+.hero-title .yr { font-size: 0.26em; letter-spacing: -0.02em; color: var(--bone); margin-top: 0.12em; }
 .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
 .hero-facts { display: flex; gap: clamp(20px, 3.5vw, 56px); margin: 0; flex-wrap: wrap; }
 .hero-facts dt { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-3); margin-bottom: 4px; }

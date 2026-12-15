@@ -209,7 +209,7 @@ function draw(t) {
   ctx.clearRect(0, 0, W, H);
   const horizon = H * 0.56;
   // Солнце-сигнал
-  const sx = W * 0.72, sy = horizon - Math.min(W, H) * 0.06;
+  const sx = W * 0.72, sy = horizon; // солнце садится ровно на линию горизонта
   const R = Math.min(W, H) * 0.13;
   const g = ctx.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 3.2);
   g.addColorStop(0, 'rgba(255,91,35,0.32)'); g.addColorStop(1, 'rgba(255,91,35,0)');
