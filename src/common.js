@@ -98,15 +98,17 @@ export function portrait(person, size = 320) {
   const W = size, H = size * 1.18;
   const lines = [];
   const n = 13 + Math.floor(r() * 7);
-  const freq = 1.5 + r() * 3.2, phase = r() * 6.28, amp = 10 + r() * 26, cx = 0.25 + r() * 0.5;
+  const gap = (H * 0.72) / (n - 1);
+  // Амплитуда не больше пары интервалов — линии не слипаются в «иглы»
+  const freq = 1.5 + r() * 3.2, phase = r() * 6.28, amp = gap * (0.9 + r() * 1.1), cx = 0.25 + r() * 0.5;
   const isArtist = person.role === 'artist';
   for (let i = 0; i < n; i++) {
-    const y0 = (H * (i + 1)) / (n + 1);
+    const y0 = H * 0.1 + (H * 0.72 * i) / (n - 1); // снизу запас, чтобы волны не уходили за край
     let d = `M0 ${y0.toFixed(1)}`;
-    for (let x = 0; x <= W; x += W / 48) {
+    for (let x = 0; x <= W; x += W / 96) {
       const t = x / W;
       const bell = Math.exp(-((t - cx) ** 2) / (isArtist ? 0.02 : 0.06));
-      const y = y0 - Math.sin(t * freq * 6.28 + phase + i * 0.45) * amp * bell * (0.35 + i / n);
+      const y = y0 - Math.sin(t * freq * 6.28 + phase + i * 0.45) * amp * bell * (0.55 + (0.45 * i) / n);
       d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
     }
     const hot = i === Math.floor(n * 0.62);
