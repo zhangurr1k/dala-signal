@@ -1,6 +1,7 @@
 import { initPage, ICON, esc, portrait, plural, money } from '../common.js';
 import { FEST, DAYS, PEOPLE, SESSIONS, STAGES, TRACKS, personById, stageById, KIND_LABEL, toMin } from '../data.js';
 import { PRICES } from '../pricing.js';
+import { worldSvg } from '../venue.js';
 import '../css/home.css';
 
 const main = document.getElementById('main');
@@ -112,20 +113,7 @@ main.innerHTML = `
     <a class="btn" href="./map.html">${ICON.pin} Открыть карту</a>
   </div>
   <a class="venue-art reveal" href="./map.html" aria-label="Открыть интерактивную карту">
-    <svg viewBox="0 0 600 520" aria-hidden="true">
-      <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#8ec5d6" stroke-opacity=".28" stroke-width="1"/></pattern></defs>
-      <path d="M-20 60 C140 30 220 140 330 120 S520 40 640 90 L640 470 C520 420 430 500 300 470 S90 400 -20 450Z" fill="url(#hatch)"/>
-      <path d="M70 160 C150 120 260 170 340 160 S500 130 540 190 C570 260 520 360 440 380 S250 400 170 370 S40 240 70 160Z" fill="#12151c" stroke="#ede4d3" stroke-opacity=".5" stroke-width="1.2"/>
-      ${[0, 1, 2, 3].map((i) => `<path d="M${95 + i * 12} ${175 + i * 10} C170 ${140 + i * 10} 260 ${185 + i * 8} 340 ${176 + i * 8} S490 ${150 + i * 10} ${520 - i * 10} ${200 + i * 8}" fill="none" stroke="#ede4d3" stroke-opacity=".09"/>`).join('')}
-      <path d="M300 470 L320 372" stroke="#ede4d3" stroke-width="6" stroke-opacity=".5"/>
-      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#ede4d3">
-        <circle cx="410" cy="230" r="14" fill="#ff5b23"/><text x="432" y="234">Көкжиек</text>
-        <rect x="190" y="200" width="44" height="34" fill="none" stroke="#8ec5d6" stroke-width="2"/><text x="190" y="190">Шаңырақ</text>
-        <circle cx="200" cy="315" r="10" fill="none" stroke="#8ec5d6" stroke-width="2"/><text x="216" y="320">Тал</text>
-        <circle cx="350" cy="320" r="9" fill="#d9c27a"/><text x="365" y="325">Ошақ</text>
-        <text x="330" y="455" fill-opacity=".6">мост · вход</text>
-      </g>
-    </svg>
+    <svg class="venue-map" viewBox="160 110 1320 830" aria-hidden="true" focusable="false">${worldSvg({ labels: 'stages' })}</svg>
     <span class="venue-cta mono">Интерактивная карта ${ICON.arrow}</span>
   </a>
 </section>

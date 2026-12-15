@@ -82,7 +82,9 @@
 .venue-list li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .venue-list span { color: var(--bone-3); text-align: right; }
 .venue-art { position: relative; display: block; border: 1px solid var(--line); background: var(--ink-2); text-decoration: none; overflow: hidden; }
-.venue-art svg { width: 100%; height: auto; transition: transform 0.8s var(--ease); }
+.venue-art svg { width: 100%; height: auto; transition: transform 0.8s var(--ease); pointer-events: none; }
+.venue-map .pt { --k: 1.5; }
+.venue-map .route { display: none; }
 .venue-art:hover svg { transform: scale(1.04); }
 .venue-cta { position: absolute; right: 14px; bottom: 14px; display: inline-flex; gap: 8px; align-items: center; background: var(--bone); color: var(--ink); padding: 8px 12px; }
 .venue-cta svg { width: 16px; }
