@@ -158,7 +158,8 @@ $('#reset').addEventListener('click', reset);
 main.addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) reset(); });
 
 bindFavs(main, (kind) => { if (kind === 'people' && st.fav) render(); else $('#favN').textContent = fav.all().people.length; });
-window.addEventListener('dala:store', () => { $('#favN').textContent = fav.all().people.length; });
+// Избранное поменяли в другой вкладке — обновляем звёздочки
+window.addEventListener('dala:store', (e) => { if (e.detail === 'dala.fav.v1') render(); });
 
 // ─────────────  Карточка участника в шторке  ─────────────
 function openPerson(id) {
