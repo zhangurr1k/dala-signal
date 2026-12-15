@@ -230,14 +230,17 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 
 /* ─────────────  Подвал  ───────────── */
 .ftr { margin-top: clamp(80px, 10vw, 140px); border-top: 1px solid var(--line); padding: 56px 0 28px; overflow: hidden; }
-.ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.ftr-grid { display: grid; grid-template-columns: 1.3fr 1.5fr 1fr; gap: 32px; }
+.ftr-nav { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.ftr-nav i { font-style: normal; font-family: var(--f-mono); font-size: 11px; color: var(--bone-3); margin-right: 8px; }
 .ftr h4 { font-family: var(--f-mono); font-size: 11.5px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; color: var(--bone-3); margin-bottom: 14px; }
 .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .ftr a { text-decoration: none; color: var(--bone-2); }
 .ftr a:hover { color: var(--ember); }
 .ftr-word { font-family: var(--f-display); font-weight: 800; font-size: calc((min(100vw, var(--wrap)) - 2 * var(--pad)) / 8.4); letter-spacing: -0.06em; line-height: 0.8; margin: 64px 0 18px; color: var(--ink-3); white-space: nowrap; user-select: none; }
 .ftr-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11.5px; color: var(--bone-3); }
-@media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr-grid > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .ftr-grid { grid-template-columns: 1fr; } }
 
 /* ─────────────  Модальное окно / шторка  ───────────── */
 .sheet-bg { position: fixed; inset: 0; z-index: 80; background: rgba(5, 6, 9, 0.66); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.25s; }

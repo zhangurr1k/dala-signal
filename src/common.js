@@ -180,8 +180,7 @@ function footer() {
         <a class="logo" href="./index.html">${LOGO}<span>DALA SIGNAL</span></a>
         <p class="muted" style="max-width:34ch;margin-top:16px">Три дня идей, звука и ремёсел на острове посреди Есиля. Днём — разговоры, ночью — музыка до рассвета.</p>
       </div>
-      <div><h4>Разделы</h4><ul>${PAGES.slice(0, 3).map(([h, l]) => `<li><a href="./${h}">${l}</a></li>`).join('')}</ul></div>
-      <div><h4>&nbsp;</h4><ul>${PAGES.slice(3).map(([h, l]) => `<li><a href="./${h}">${l}</a></li>`).join('')}</ul></div>
+      <div><h4>Разделы</h4><ul class="ftr-nav">${PAGES.map(([h, l, n]) => `<li><a href="./${h}"><i>${n}</i>${l}</a></li>`).join('')}</ul></div>
       <div><h4>Место</h4><p style="margin:0" class="muted">${FEST.place}<br>${FEST.city}<br>18–20 июня 2027</p></div>
     </div>
     <div class="ftr-word" aria-hidden="true">DALA SIGNAL</div>

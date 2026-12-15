@@ -91,6 +91,8 @@
   .t-id { width: 100%; }
   .t-gate { display: none; }
   .t-seat { grid-template-columns: 1fr 1fr; }
+  .t-seat > div:first-child, .t-seat > div:last-child { grid-column: 1 / -1; }
+  .t-seat > div:first-child { order: 0; }
   .t-foot { grid-template-columns: 1fr 1fr; }
   .t-foot div:first-child { grid-column: 1 / -1; }
   .t-acts .btn { flex: 1 1 auto; }

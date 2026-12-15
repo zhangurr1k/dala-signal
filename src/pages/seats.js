@@ -111,6 +111,7 @@ initPage('seats.html');
 
 // ─────────────  Отрисовка  ─────────────
 const hall = $('#hall');
+const tip = $('#tip');
 let focusId = null;
 
 function renderHall() {
@@ -178,11 +179,10 @@ function toggleSeat(id) {
 
 hall.addEventListener('click', (e) => {
   const g = e.target.closest('.seat');
-  if (g) { setFocus(g.dataset.id, false); toggleSeat(g.dataset.id); }
+  if (g) { tip.hidden = true; setFocus(g.dataset.id, false); toggleSeat(g.dataset.id); }
 });
 
 // Подсказка при наведении
-const tip = $('#tip');
 hall.addEventListener('pointerover', (e) => {
   const g = e.target.closest('.seat');
   if (!g || e.pointerType === 'touch') return;
