@@ -78,7 +78,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .mono, .eyebrow { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
 .eyebrow { color: var(--bone-3); display: flex; align-items: center; gap: 10px; }
 .eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
-.eyebrow b { color: var(--ember); font-weight: 600; }
+.eyebrow b { color: var(--ember); font-weight: 600; white-space: nowrap; }
 .lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--bone-2); max-width: 46ch; }
 .muted { color: var(--bone-3); }
 
@@ -235,7 +235,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .ftr a { text-decoration: none; color: var(--bone-2); }
 .ftr a:hover { color: var(--ember); }
-.ftr-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 13.5vw, 210px); letter-spacing: -0.06em; line-height: 0.8; margin: 64px 0 18px; color: transparent; -webkit-text-stroke: 1px var(--line-2); white-space: nowrap; user-select: none; }
+.ftr-word { font-family: var(--f-display); font-weight: 800; font-size: calc((min(100vw, var(--wrap)) - 2 * var(--pad)) / 8.4); letter-spacing: -0.06em; line-height: 0.8; margin: 64px 0 18px; color: var(--ink-3); white-space: nowrap; user-select: none; }
 .ftr-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 11.5px; color: var(--bone-3); }
 @media (max-width: 860px) { .ftr-grid { grid-template-columns: 1fr 1fr; } }
 

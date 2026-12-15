@@ -204,6 +204,8 @@ const ctx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 0, H = 0, raf = 0, visible = true;
 function size() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (w === W && h === H) return;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr;
@@ -250,6 +252,7 @@ function draw(t) {
 }
 function loop(t) { if (visible) draw(t); raf = requestAnimationFrame(loop); }
 size();
-addEventListener('resize', size);
+// Холст очищается при смене размера — сразу перерисовываем
+new ResizeObserver(() => { size(); draw(performance.now()); }).observe(cv);
 if (reduce) draw(0); else raf = requestAnimationFrame(loop);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
