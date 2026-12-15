@@ -1,5 +1,5 @@
 import { initPage, ICON, esc, portrait, plural, money } from '../common.js';
-import { FEST, DAYS, PEOPLE, SESSIONS, STAGES, TRACKS, personById, stageById, KIND_LABEL } from '../data.js';
+import { FEST, DAYS, PEOPLE, SESSIONS, STAGES, TRACKS, personById, stageById, KIND_LABEL, toMin } from '../data.js';
 import { PRICES } from '../pricing.js';
 import '../css/home.css';
 
@@ -8,10 +8,13 @@ const main = document.getElementById('main');
 const headliners = ['qoshqar', 'kozhakhmetova', 'lonn', 'akzhelken', 'bekmurat', 'qyzyltas', 'saryarka', 'mendes'].map((id) => personById[id]);
 const firstSession = (pid) => SESSIONS.find((s) => s.people.includes(pid));
 
-const dayHighlights = (d) =>
-  SESSIONS.filter((s) => s.day === d && (s.kind === 'concert' || s.kind === 'talk'))
-    .sort((a, b) => (a.stage === 'kokzhiek') - (b.stage === 'kokzhiek'))
-    .slice(0, 4);
+// Два первых разговора дня и два главных концерта — по порядку времени
+const dayHighlights = (d) => {
+  const day = SESSIONS.filter((s) => s.day === d);
+  const talks = day.filter((s) => s.kind === 'talk' || s.kind === 'panel').sort((a, b) => toMin(a.start) - toMin(b.start)).slice(0, 2);
+  const shows = day.filter((s) => s.stage === 'kokzhiek' && toMin(s.start) < 23 * 60).sort((a, b) => toMin(a.start) - toMin(b.start)).slice(-2);
+  return [...talks, ...shows].sort((a, b) => toMin(a.start) - toMin(b.start));
+};
 
 main.innerHTML = `
 <section class="hero">
