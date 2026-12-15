@@ -8,6 +8,8 @@ export const ICON = {
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   cal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
   dl: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>',
 };
 
@@ -68,6 +70,19 @@ window.addEventListener('storage', (e) => {
   if (Object.values(KEY).includes(e.key)) window.dispatchEvent(new CustomEvent('dala:store', { detail: e.key }));
 });
 
+// ─────────────  Тема: ночь (по умолчанию) / день  ─────────────
+// Атрибут ставится ещё до загрузки стилей — скриптом в <head> каждой страницы.
+export const theme = {
+  get: () => (document.documentElement.dataset.theme === 'day' ? 'day' : 'night'),
+  set(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('dala.theme', t); } catch { /* приватный режим */ }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'day' ? '#efe3c4' : '#0c0e13');
+    window.dispatchEvent(new CustomEvent('dala:theme', { detail: t }));
+  },
+};
+window.addEventListener('storage', (e) => { if (e.key === 'dala.theme' && e.newValue) theme.set(e.newValue); });
+
 // ─────────────  Утилиты  ─────────────
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -94,7 +109,7 @@ export function rng(seed) {
 // «Сигнальный портрет» участника — уникальный узор из имени вместо фотографии.
 export function portrait(person, size = 320) {
   const r = rng(hash(person.id));
-  const c = TRACKS[person.track].hex;
+  const c = TRACKS[person.track].color; // CSS-переменная: портрет сам меняет цвета вместе с темой
   const W = size, H = size * 1.18;
   const lines = [];
   const n = 13 + Math.floor(r() * 7);
@@ -112,13 +127,13 @@ export function portrait(person, size = 320) {
       d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
     }
     const hot = i === Math.floor(n * 0.62);
-    lines.push(`<path d="${d}" fill="none" stroke="${hot ? c : '#ede4d3'}" stroke-opacity="${hot ? 1 : 0.18 + (i / n) * 0.35}" stroke-width="${hot ? 2.2 : 1}"/>`);
+    lines.push(`<path d="${d}" fill="none" style="stroke:${hot ? c : 'var(--bone)'}" stroke-opacity="${hot ? 1 : 0.18 + (i / n) * 0.35}" stroke-width="${hot ? 2.2 : 1}"/>`);
   }
   const sunX = (cx * W).toFixed(0), sunY = (H * (0.18 + r() * 0.14)).toFixed(0);
   const sun = isArtist
-    ? `<circle cx="${sunX}" cy="${sunY}" r="${(size * 0.09).toFixed(0)}" fill="${c}"/>`
-    : `<circle cx="${sunX}" cy="${sunY}" r="${(size * 0.085).toFixed(0)}" fill="none" stroke="${c}" stroke-width="2"/>`;
-  return `<svg class="portrait" viewBox="0 0 ${W} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(person.name)}"><rect width="100%" height="100%" fill="#12151c"/>${sun}${lines.join('')}</svg>`;
+    ? `<circle cx="${sunX}" cy="${sunY}" r="${(size * 0.09).toFixed(0)}" style="fill:${c}"/>`
+    : `<circle cx="${sunX}" cy="${sunY}" r="${(size * 0.085).toFixed(0)}" fill="none" style="stroke:${c}" stroke-width="2"/>`;
+  return `<svg class="portrait" viewBox="0 0 ${W} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(person.name)}"><rect width="100%" height="100%" style="fill:var(--ink-2)"/>${sun}${lines.join('')}</svg>`;
 }
 
 // ─────────────  Тост  ─────────────
@@ -165,6 +180,10 @@ function header(current) {
       ${PAGES.map(([href, label, n]) => `<a href="./${href}"${href === current ? ' aria-current="page"' : ''}><i>${n}</i>${label}</a>`).join('')}
     </nav>
     <div class="hdr-tools">
+      <button class="theme-tg" id="themeTg" type="button" aria-label="Переключить тему">
+        <span class="tg-opt" data-v="night">${ICON.moon}<span class="lbl">Ночь</span></span>
+        <span class="tg-opt" data-v="day">${ICON.sun}<span class="lbl">День</span></span>
+      </button>
       <a class="pill-count" id="favCount" href="./schedule.html?only=fav" title="Избранное и мой план">${ICON.star.replace('<svg', '<svg fill="none" stroke="currentColor" stroke-width="1.6"')}<span class="lbl">Избранное</span><b>0</b></a>
       <a class="pill-count" id="tixCount" href="./tickets.html" title="Мои билеты">${ICON.ticket}<b>0</b></a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -205,6 +224,15 @@ export function initPage(current) {
   document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
   updateCounts();
   window.addEventListener('dala:store', updateCounts);
+  const tg = document.getElementById('themeTg');
+  const syncTg = () => {
+    const t = theme.get();
+    tg.setAttribute('aria-label', t === 'day' ? 'Сейчас дневная тема. Включить ночную' : 'Сейчас ночная тема. Включить дневную');
+    tg.dataset.t = t;
+  };
+  tg.addEventListener('click', () => { theme.set(theme.get() === 'day' ? 'night' : 'day'); syncTg(); toast(theme.get() === 'day' ? 'Дневная степь' : 'Ночная степь'); });
+  window.addEventListener('dala:theme', syncTg);
+  syncTg();
 
   // Плавное появление блоков
   const io = 'IntersectionObserver' in window

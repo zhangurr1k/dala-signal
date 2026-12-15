@@ -50,11 +50,11 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .m-list i { width: 30px; height: 30px; font-size: 11px; flex-shrink: 0; }
 .m-list small { color: var(--ember); font-size: 10px; margin-left: auto; white-space: nowrap; }
 
-.m-stage { position: relative; overflow: hidden; background: #0a0c10; }
+.m-stage { position: relative; overflow: hidden; background: var(--m-water); }
 #map { width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 #map.grab { cursor: grabbing; }
 #map:focus-visible { outline-offset: -3px; }
-.m-ctrl { position: absolute; right: 16px; top: 16px; display: grid; border: 1px solid var(--line-2); background: rgba(12, 14, 19, 0.88); border-radius: var(--r); }
+.m-ctrl { position: absolute; right: 16px; top: 16px; display: grid; border: 1px solid var(--line-2); background: var(--hdr-bg); border-radius: var(--r); }
 .m-ctrl button { width: 44px; height: 44px; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 20px; }
 .m-ctrl button:last-child { border-bottom: 0; font-size: 17px; }
 .m-ctrl button:hover { background: var(--ink-3); color: var(--ember); }

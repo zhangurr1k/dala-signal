@@ -12,7 +12,7 @@
 .order-gt { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 22px; }
 
 /* Сам билет — бумажный, на тёмном фоне сайта */
-.ticket { --paper: #efe7d8; --pi: #17140f; --pm: #6b6357; display: grid; grid-template-columns: 1fr 190px; grid-template-areas: 'main stub' 'acts acts'; position: relative; }
+.ticket { --paper: var(--paper-bg); --pi: #17140f; --pm: #6b6357; display: grid; grid-template-columns: 1fr 190px; grid-template-areas: 'main stub' 'acts acts'; position: relative; }
 .t-main, .t-stub { background: var(--paper); color: var(--pi); position: relative; }
 .t-main { grid-area: main; padding: 18px 22px 18px; display: grid; gap: 14px; border-top: 6px solid var(--ember); border-radius: 6px 0 0 6px;
   -webkit-mask: radial-gradient(circle 13px at 100% 0, transparent 12px, #000 13px) top right / 100% 51% no-repeat, radial-gradient(circle 13px at 100% 100%, transparent 12px, #000 13px) bottom right / 100% 51% no-repeat;

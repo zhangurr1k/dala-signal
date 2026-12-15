@@ -22,6 +22,20 @@
   --c-craft: #d9c27a;
   --ok: #9ccf8a;
   --bad: #ff6b6b;
+  --sig: var(--bone);
+  --hdr-bg: rgba(12, 14, 19, 0.96);
+  --z-ring: #ff5b23;
+  --z-parter: #d9c27a;
+  --z-amph: #8ec5d6;
+  --seat-taken: #252932;
+  --seat-taken-2: #555b66;
+  --m-water: #0a0c10;
+  --m-land: #12151c;
+  --m-line: #ede4d3;
+  --m-fill: #0c0e13;
+  --m-tree: #9ccf8a;
+  --paper-bg: #efe7d8;
+  --shade: rgba(0, 0, 0, 0.4);
 
   --f-display: 'Unbounded Variable', 'Unbounded', system-ui, sans-serif;
   --f-body: 'Onest Variable', 'Onest', system-ui, sans-serif;
@@ -34,6 +48,41 @@
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   color-scheme: dark;
 }
+
+/* ─────────────  Дневная тема «Дневная степь»  ───────────── */
+:root[data-theme='day'] {
+  --ink: #efe3c4;
+  --ink-2: #e8d9b5;
+  --ink-3: #dfcda5;
+  --line: rgba(23, 19, 13, 0.14);
+  --line-2: rgba(23, 19, 13, 0.3);
+  --bone: #17130d;
+  --bone-2: #463e31;
+  --bone-3: #6b6150;
+  --ember: #1f4fd8;
+  --ember-2: #4a73e8;
+  --c-ideas: #2a7896;
+  --c-sound: #e0521c;
+  --c-craft: #a5831c;
+  --ok: #2e7d32;
+  --bad: #c62828;
+  --sig: #1f4fd8;
+  --hdr-bg: rgba(239, 227, 196, 0.96);
+  --z-ring: #e0521c;
+  --z-parter: #c79a26;
+  --z-amph: #4f97b8;
+  --seat-taken: #d3c49f;
+  --seat-taken-2: #9a8d71;
+  --m-water: #b9d6e2;
+  --m-land: #efe3c4;
+  --m-line: #17130d;
+  --m-fill: #f7efd9;
+  --m-tree: #4f8a3c;
+  --paper-bg: #fffaf0;
+  --shade: rgba(23, 19, 13, 0.18);
+  color-scheme: light;
+}
+:root[data-theme='day'] body::after { opacity: 0.05; mix-blend-mode: multiply; }
 
 *,
 *::before,
@@ -86,7 +135,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .hdr {
   position: sticky; top: 0; z-index: 50;
   height: var(--hdr);
-  background: rgba(12, 14, 19, 0.96);
+  background: var(--hdr-bg);
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   border-bottom: 1px solid var(--line);
@@ -98,6 +147,7 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .logo small { display: block; font-family: var(--f-mono); font-size: 10px; font-weight: 400; color: var(--bone-3); letter-spacing: 0.12em; margin-top: 1px; }
 .nav { display: flex; gap: 2px; margin-left: auto; }
 .nav a {
+  white-space: nowrap;
   position: relative;
   display: flex; align-items: baseline; gap: 6px;
   padding: 8px 12px;
@@ -121,17 +171,25 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 .pill-count svg { width: 15px; height: 15px; }
 .pill-count[data-n='0'] b { color: var(--bone-3); }
 .pill-count b { font-weight: 600; color: var(--ember); }
+.theme-tg { position: relative; display: inline-flex; height: 36px; padding: 3px; border: 1px solid var(--line-2); border-radius: 99px; background: none; cursor: pointer; gap: 0; }
+.theme-tg:hover { border-color: var(--bone); }
+.tg-opt { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; color: var(--bone-3); transition: color 0.25s; }
+.tg-opt svg { width: 15px; height: 15px; }
+.theme-tg::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 99px; background: var(--bone); transition: transform 0.35s var(--ease); }
+.theme-tg[data-t='day']::before { transform: translateX(100%); }
+.theme-tg[data-t='night'] .tg-opt[data-v='night'], .theme-tg[data-t='day'] .tg-opt[data-v='day'] { color: var(--ink); }
 .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line-2); border-radius: var(--r); background: none; cursor: pointer; }
 .burger span { display: block; width: 18px; height: 1.5px; background: var(--bone); margin: 4px auto; transition: transform 0.3s var(--ease), opacity 0.2s; }
 .menu-open .burger span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
 .menu-open .burger span:nth-child(2) { opacity: 0; }
 .menu-open .burger span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
+@media (max-width: 1440px) { .pill-count .lbl { display: none; } .nav a i { display: none; } .nav a { padding: 8px 10px; } }
 @media (max-width: 1180px) {
   .nav a i { display: none; }
   .nav a { padding: 8px 9px; font-size: 14px; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .burger { display: block; }
   .nav {
     position: fixed; inset: var(--hdr) 0 0 0;
@@ -153,8 +211,17 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 600; line-height: 1
 }
 @media (max-width: 480px) {
   .logo small { display: none; }
+  .theme-tg { width: 36px; padding: 0; justify-content: center; }
+  .theme-tg::before { display: none; }
+  .tg-opt { display: none; padding: 0; }
+  .theme-tg[data-t='night'] .tg-opt[data-v='night'], .theme-tg[data-t='day'] .tg-opt[data-v='day'] { display: inline-flex; color: var(--bone); }
+  .pill-count { padding: 0 9px; gap: 5px; }
+  .logo span { font-size: 14px; }
   .pill-count { padding: 0 10px; }
   .pill-count .lbl { display: none; }
+  .tg-opt .lbl { display: none; }
+  .tg-opt { padding: 0 8px; }
+  .hdr-tools { gap: 6px; }
 }
 
 /* ─────────────  Кнопки и формы  ───────────── */
@@ -208,7 +275,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   display: inline-grid; place-items: center;
   width: var(--s); height: var(--s);
   border: 1px solid var(--line-2); border-radius: 50%;
-  background: rgba(12, 14, 19, 0.6); cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 60%, transparent); cursor: pointer;
   transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
   flex-shrink: 0;
 }
@@ -243,7 +310,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 @media (max-width: 480px) { .ftr-grid { grid-template-columns: 1fr; } }
 
 /* ─────────────  Модальное окно / шторка  ───────────── */
-.sheet-bg { position: fixed; inset: 0; z-index: 80; background: rgba(5, 6, 9, 0.66); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.25s; }
+.sheet-bg { position: fixed; inset: 0; z-index: 80; background: rgba(5, 6, 9, 0.55); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.25s; }
 .sheet {
   position: fixed; z-index: 81; top: 0; right: 0; bottom: 0;
   width: min(560px, 100%); background: var(--ink-2); border-left: 1px solid var(--line);

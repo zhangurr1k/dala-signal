@@ -1,25 +1,25 @@
 /* Рисунок острова: общие стили для карты и главной */
-.m-water-lbl { font-family: var(--f-mono); font-size: 16px; letter-spacing: 0.5em; fill: #8ec5d6; fill-opacity: 0.35; }
-.trees circle { fill: #9ccf8a; fill-opacity: 0.1; stroke: #9ccf8a; stroke-opacity: 0.3; }
-.paths path { stroke: #ede4d3; stroke-opacity: 0.22; stroke-width: 7; stroke-linecap: round; fill: none; }
-.route { fill: none; stroke: var(--ember); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 9; animation: march 0.9s linear infinite; filter: drop-shadow(0 0 6px rgba(255, 91, 35, 0.6)); }
+.m-water-lbl { font-family: var(--f-mono); font-size: 16px; letter-spacing: 0.5em; fill: var(--c-ideas); fill-opacity: 0.35; }
+.trees circle { fill: var(--m-tree); fill-opacity: 0.1; stroke: var(--m-tree); stroke-opacity: 0.3; }
+.paths path { stroke: var(--m-line); stroke-opacity: 0.22; stroke-width: 7; stroke-linecap: round; fill: none; }
+.route { fill: none; stroke: var(--c-sound); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 9; animation: march 0.9s linear infinite; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-sound) 60%, transparent)); }
 @keyframes march { to { stroke-dashoffset: -19; } }
 .pt { cursor: pointer; transition: opacity 0.25s; transform: translate(var(--x), var(--y)) scale(var(--k, 1)); }
-.pt-dot { fill: #0c0e13; stroke-width: 2; transition: r 0.2s; }
+.pt-dot { fill: var(--m-fill); stroke-width: 2; transition: r 0.2s; }
 .pt-g { text-anchor: middle; font-family: var(--f-mono); font-weight: 600; pointer-events: none; }
-.pt-l { font-family: var(--f-body); font-size: 15px; font-weight: 600; fill: var(--bone); paint-order: stroke; stroke: #0a0c10; stroke-width: 5px; pointer-events: none; }
+.pt-l { font-family: var(--f-body); font-size: 15px; font-weight: 600; fill: var(--bone); paint-order: stroke; stroke: var(--m-water); stroke-width: 5px; pointer-events: none; }
 .pt-l.big { font-family: var(--f-display); font-size: 19px; }
-.l-stage .pt-dot { stroke: #ff5b23; } .l-stage .pt-g { fill: #ff5b23; }
-.l-food .pt-dot { stroke: #d9c27a; } .l-food .pt-g { fill: #d9c27a; }
-.l-service .pt-dot { stroke: #8ec5d6; } .l-service .pt-g { fill: #8ec5d6; }
-.l-transport .pt-dot { stroke: #ede4d3; } .l-transport .pt-g { fill: #ede4d3; }
-.pt:hover .pt-dot { fill: #1a1e27; }
+.l-stage .pt-dot { stroke: var(--c-sound); } .l-stage .pt-g { fill: var(--c-sound); }
+.l-food .pt-dot { stroke: var(--c-craft); } .l-food .pt-g { fill: var(--c-craft); }
+.l-service .pt-dot { stroke: var(--c-ideas); } .l-service .pt-g { fill: var(--c-ideas); }
+.l-transport .pt-dot { stroke: var(--m-line); } .l-transport .pt-g { fill: var(--m-line); }
+.pt:hover .pt-dot { fill: var(--m-land); }
 .pt.sel .pt-dot { fill: currentColor; }
-.pt.sel.l-stage .pt-dot { fill: #ff5b23; } .pt.sel.l-stage .pt-g { fill: #0c0e13; }
-.pt.sel.l-food .pt-dot { fill: #d9c27a; } .pt.sel.l-food .pt-g { fill: #0c0e13; }
-.pt.sel.l-service .pt-dot { fill: #8ec5d6; } .pt.sel.l-service .pt-g { fill: #0c0e13; }
-.pt.sel.l-transport .pt-dot { fill: #ede4d3; } .pt.sel.l-transport .pt-g { fill: #0c0e13; }
-.pt-live { fill: none; stroke: #ff5b23; stroke-opacity: 0; }
+.pt.sel.l-stage .pt-dot { fill: var(--c-sound); } .pt.sel.l-stage .pt-g { fill: var(--m-fill); }
+.pt.sel.l-food .pt-dot { fill: var(--c-craft); } .pt.sel.l-food .pt-g { fill: var(--m-fill); }
+.pt.sel.l-service .pt-dot { fill: var(--c-ideas); } .pt.sel.l-service .pt-g { fill: var(--m-fill); }
+.pt.sel.l-transport .pt-dot { fill: var(--m-line); } .pt.sel.l-transport .pt-g { fill: var(--m-fill); }
+.pt-live { fill: none; stroke: var(--c-sound); stroke-opacity: 0; }
 .pt.live .pt-live { animation: ring 1.8s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ring { 0% { stroke-opacity: 0.9; transform: scale(0.65); } 100% { stroke-opacity: 0; transform: scale(1.5); } }
 .pt.off { opacity: 0; pointer-events: none; }

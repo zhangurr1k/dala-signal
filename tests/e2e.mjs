@@ -222,6 +222,26 @@ await step('Синхронизация избранного между вкла�
   await p2.close();
 });
 
+await step('Тема: по умолчанию ночь, переключатель «день», запоминается на всех страницах', async () => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const tp = await c.newPage();
+  watch(tp);
+  await tp.goto(`${base}/index.html`);
+  const bg = () => tp.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  assert.equal(await tp.evaluate(() => document.documentElement.dataset.theme || 'night'), 'night');
+  const night = await bg();
+  await tp.click('#themeTg');
+  assert.equal(await tp.evaluate(() => document.documentElement.dataset.theme), 'day');
+  assert.notEqual(await bg(), night);
+  await tp.goto(`${base}/map.html`);
+  assert.equal(await tp.evaluate(() => document.documentElement.dataset.theme), 'day');
+  await tp.reload();
+  assert.equal(await tp.locator('#themeTg').getAttribute('data-t'), 'day');
+  await tp.click('#themeTg');
+  assert.equal(await tp.evaluate(() => document.documentElement.dataset.theme), 'night');
+  await c.close();
+});
+
 await step('Мобильный экран: меню, фильтры, карта, места', async () => {
   const m = await browser.newContext({ ...devices['iPhone 13'] });
   const mp = await m.newPage();

@@ -1,4 +1,4 @@
-import { initPage, ICON, esc, portrait, plural, money } from '../common.js';
+import { initPage, ICON, esc, portrait, plural, money, theme } from '../common.js';
 import { FEST, DAYS, PEOPLE, SESSIONS, STAGES, TRACKS, personById, stageById, KIND_LABEL, toMin } from '../data.js';
 import { PRICES } from '../pricing.js';
 import { worldSvg } from '../venue.js';
@@ -205,26 +205,38 @@ function size() {
 function noise(x, z) {
   return Math.sin(x * 1.7 + z * 0.9) * 0.5 + Math.sin(x * 3.1 - z * 1.3) * 0.25 + Math.sin(x * 7.3 + z * 2.1) * 0.08;
 }
+// Цвета горизонта для двух тем
+const PALETTE = {
+  night: { sun: '255,91,35', glow: 0.32, ring: '255,91,35', ground: '#0c0e13', line: '237,228,211', lineA: 0.08 },
+  day: { sky: ['#a7cde2', '#eadfbf'], sun: '246,190,40', glow: 0.45, ring: '214,150,20', ground: '#efe3c4', line: '23,19,13', lineA: 0.1 },
+};
 function draw(t) {
   ctx.clearRect(0, 0, W, H);
   const horizon = H * 0.56;
+  const P = PALETTE[theme.get()];
+  // Небо (днём)
+  if (P.sky) {
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, P.sky[0]); sky.addColorStop(1, P.sky[1]);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon);
+  }
   // Солнце-сигнал
   const sx = W * 0.72, sy = horizon; // солнце садится ровно на линию горизонта
   const R = Math.min(W, H) * 0.13;
   const g = ctx.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 3.2);
-  g.addColorStop(0, 'rgba(255,91,35,0.32)'); g.addColorStop(1, 'rgba(255,91,35,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#ff5b23';
+  g.addColorStop(0, `rgba(${P.sun},${P.glow})`); g.addColorStop(1, `rgba(${P.sun},0)`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizon);
+  ctx.fillStyle = `rgb(${P.sun})`;
   ctx.beginPath(); ctx.arc(sx, sy, R, Math.PI, 0); ctx.fill();
   // Кольца сигнала
   for (let i = 1; i <= 4; i++) {
     const k = ((t / 4000 + i / 4) % 1);
-    ctx.strokeStyle = `rgba(255,91,35,${0.35 * (1 - k)})`;
+    ctx.strokeStyle = `rgba(${P.ring},${0.4 * (1 - k)})`;
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(sx, sy, R + k * R * 2.6, Math.PI, 0); ctx.stroke();
   }
   // Земля: линии в перспективе
-  ctx.fillStyle = '#0c0e13';
+  ctx.fillStyle = P.ground;
   ctx.fillRect(0, horizon, W, H - horizon);
   const rows = 34;
   for (let i = 0; i < rows; i++) {
@@ -236,7 +248,7 @@ function draw(t) {
       const yy = y - Math.abs(noise(x / W * 6, i * 0.35 + t / 9000)) * amp;
       x === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
     }
-    ctx.strokeStyle = i === 0 ? 'rgba(237,228,211,0.9)' : `rgba(237,228,211,${0.08 + z * 0.3})`;
+    ctx.strokeStyle = i === 0 ? `rgba(${P.line},0.9)` : `rgba(${P.line},${P.lineA + z * 0.3})`;
     ctx.lineWidth = i === 0 ? 1.2 : 1;
     ctx.stroke();
   }
@@ -247,3 +259,4 @@ size();
 new ResizeObserver(() => { size(); draw(performance.now()); }).observe(cv);
 if (reduce) draw(0); else raf = requestAnimationFrame(loop);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+window.addEventListener('dala:theme', () => draw(performance.now()));

@@ -9,10 +9,10 @@ export const NODES = {
 export const EDGES = [['M', 'G'], ['G', 'P'], ['P', 'W'], ['P', 'SE'], ['P', 'C'], ['W', 'WW'], ['WW', 'NW'], ['NW', 'N'], ['N', 'NE'], ['NE', 'E'], ['E', 'SE'], ['W', 'C'], ['C', 'N'], ['C', 'SE'], ['NW', 'C']];
 
 export const LAYERS = {
-  stage: { name: 'Сцены', color: '#ff5b23' },
-  food: { name: 'Еда и вода', color: '#d9c27a' },
-  service: { name: 'Сервис', color: '#8ec5d6' },
-  transport: { name: 'Транспорт', color: '#ede4d3' },
+  stage: { name: 'Сцены', color: 'var(--c-sound)' },
+  food: { name: 'Еда и вода', color: 'var(--c-craft)' },
+  service: { name: 'Сервис', color: 'var(--c-ideas)' },
+  transport: { name: 'Транспорт', color: 'var(--bone)' },
 };
 
 export const POINTS = [
@@ -43,35 +43,35 @@ export function worldSvg({ labels = 'all' } = {}) {
   const showLabel = (p) => p.layer === 'stage' || (labels === 'all' && ['bazaar', 'observ', 'gate', 'samovar', 'info'].includes(p.id)) || (labels === 'stages' && p.id === 'gate');
   return `
       <defs>
-        <pattern id="water" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><path d="M0 6h12" stroke="#8ec5d6" stroke-opacity=".16"/></pattern>
-        <pattern id="meadow" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#d9c27a" fill-opacity=".22"/></pattern>
-        <radialGradient id="glow"><stop offset="0" stop-color="#ff5b23" stop-opacity=".45"/><stop offset="1" stop-color="#ff5b23" stop-opacity="0"/></radialGradient>
+        <pattern id="water" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><path style="stroke:var(--c-ideas)" d="M0 6h12" stroke-opacity=".16"/></pattern>
+        <pattern id="meadow" width="9" height="9" patternUnits="userSpaceOnUse"><circle style="fill:var(--c-craft)" cx="2" cy="2" r=".9" fill-opacity=".22"/></pattern>
+        <radialGradient id="glow"><stop style="stop-color:var(--c-sound)" offset="0" stop-opacity=".45"/><stop style="stop-color:var(--c-sound)" offset="1" stop-opacity="0"/></radialGradient>
       </defs>
       <g id="world">
-        <rect x="-800" y="-600" width="3200" height="2200" fill="#0a0c10"/>
+        <rect style="fill:var(--m-water)" x="-800" y="-600" width="3200" height="2200"/>
         <rect x="-800" y="-600" width="3200" height="2200" fill="url(#water)"/>
         <!-- Набережная -->
-        <path d="M-800 860 C 200 830 600 880 1000 860 S 1900 830 2400 870 L2400 1600 L-800 1600Z" fill="#12151c" stroke="#ede4d3" stroke-opacity=".35"/>
-        <path d="M-800 880 C 200 850 600 900 1000 880 S 1900 850 2400 890" fill="none" stroke="#ede4d3" stroke-opacity=".12" stroke-dasharray="2 6"/>
+        <path style="fill:var(--m-land);stroke:var(--m-line)" d="M-800 860 C 200 830 600 880 1000 860 S 1900 830 2400 870 L2400 1600 L-800 1600Z" stroke-opacity=".35"/>
+        <path style="stroke:var(--m-line)" d="M-800 880 C 200 850 600 900 1000 880 S 1900 850 2400 890" fill="none" stroke-opacity=".12" stroke-dasharray="2 6"/>
         <text x="160" y="985" class="m-water-lbl">НАБЕРЕЖНАЯ</text>
         <text x="1300" y="140" class="m-water-lbl">ЕСИЛЬ</text>
         <text x="230" y="250" class="m-water-lbl">ЕСИЛЬ</text>
         <!-- Остров -->
-        <path id="island" d="M190 470 C 170 330 330 210 520 190 C 680 170 760 140 900 160 C 1100 185 1260 240 1360 360 C 1450 470 1420 610 1300 690 C 1180 770 1000 760 860 770 C 700 780 560 760 420 700 C 270 640 205 580 190 470Z" fill="#12151c" stroke="#ede4d3" stroke-opacity=".55" stroke-width="1.5"/>
-        ${[1, 2, 3].map((i) => `<path d="M${190 + i * 22} 470 C ${170 + i * 22} ${330 + i * 14} ${330 + i * 6} ${210 + i * 20} 520 ${190 + i * 22} C 680 ${170 + i * 22} 760 ${140 + i * 24} 900 ${160 + i * 22} C 1100 ${185 + i * 22} ${1260 - i * 14} ${240 + i * 22} ${1360 - i * 22} ${360 + i * 12}" fill="none" stroke="#ede4d3" stroke-opacity=".06"/>`).join('')}
+        <path style="fill:var(--m-land);stroke:var(--m-line)" id="island" d="M190 470 C 170 330 330 210 520 190 C 680 170 760 140 900 160 C 1100 185 1260 240 1360 360 C 1450 470 1420 610 1300 690 C 1180 770 1000 760 860 770 C 700 780 560 760 420 700 C 270 640 205 580 190 470Z" stroke-opacity=".55" stroke-width="1.5"/>
+        ${[1, 2, 3].map((i) => `<path style="stroke:var(--m-line)" d="M${190 + i * 22} 470 C ${170 + i * 22} ${330 + i * 14} ${330 + i * 6} ${210 + i * 20} 520 ${190 + i * 22} C 680 ${170 + i * 22} 760 ${140 + i * 24} 900 ${160 + i * 22} C 1100 ${185 + i * 22} ${1260 - i * 14} ${240 + i * 22} ${1360 - i * 22} ${360 + i * 12}" fill="none" stroke-opacity=".06"/>`).join('')}
         <path d="M600 230 C 700 200 900 190 1020 230 C 1080 260 1060 300 980 300 C 860 300 700 300 620 290 C 560 280 560 245 600 230Z" fill="url(#meadow)"/>
         <ellipse cx="1110" cy="460" rx="120" ry="70" fill="url(#meadow)"/>
         <!-- Ивы и деревья -->
         <g class="trees">${trees()}</g>
         <!-- Мост -->
-        <g class="bridge"><path d="M770 770 L770 870 M790 770 L790 870" stroke="#ede4d3" stroke-opacity=".7" stroke-width="2"/>${Array.from({ length: 9 }, (_, i) => `<path d="M770 ${780 + i * 11} h20" stroke="#ede4d3" stroke-opacity=".3"/>`).join('')}</g>
+        <g class="bridge"><path style="stroke:var(--m-line)" d="M770 770 L770 870 M790 770 L790 870" stroke-opacity=".7" stroke-width="2"/>${Array.from({ length: 9 }, (_, i) => `<path style="stroke:var(--m-line)" d="M770 ${780 + i * 11} h20" stroke-opacity=".3"/>`).join('')}</g>
         <!-- Постройки сцен -->
         <g class="builds">
-          <path d="M455 300 h100 v62 h-100z" fill="#0c0e13" stroke="#8ec5d6" stroke-width="2"/><circle cx="505" cy="331" r="20" fill="none" stroke="#8ec5d6" stroke-opacity=".6"/><path d="M485 331 h40 M505 311 v40 M491 317 l28 28 M519 317 l-28 28" stroke="#8ec5d6" stroke-opacity=".4"/>
-          <path d="M1210 470 L1310 470 L1290 570 L1230 570Z" fill="#0c0e13" stroke="#ff5b23" stroke-width="2"/><path d="M1060 470 C 1100 520 1100 560 1070 610" fill="none" stroke="#ff5b23" stroke-opacity=".25" stroke-dasharray="4 6"/><ellipse cx="1150" cy="525" rx="70" ry="85" fill="#ff5b23" fill-opacity=".05"/>
-          <circle cx="330" cy="575" r="38" fill="#0c0e13" stroke="#8ec5d6" stroke-width="2"/><path d="M330 537 L330 613 M292 575 L368 575" stroke="#8ec5d6" stroke-opacity=".35"/>
-          <circle cx="900" cy="575" r="56" fill="url(#glow)"/><circle cx="900" cy="575" r="26" fill="#0c0e13" stroke="#d9c27a" stroke-width="2"/>
-          <rect x="1000" y="650" width="120" height="58" fill="#0c0e13" stroke="#d9c27a" stroke-opacity=".7" stroke-dasharray="3 3"/>
+          <path style="fill:var(--m-fill);stroke:var(--c-ideas)" d="M455 300 h100 v62 h-100z" stroke-width="2"/><circle style="stroke:var(--c-ideas)" cx="505" cy="331" r="20" fill="none" stroke-opacity=".6"/><path style="stroke:var(--c-ideas)" d="M485 331 h40 M505 311 v40 M491 317 l28 28 M519 317 l-28 28" stroke-opacity=".4"/>
+          <path style="fill:var(--m-fill);stroke:var(--c-sound)" d="M1210 470 L1310 470 L1290 570 L1230 570Z" stroke-width="2"/><path style="stroke:var(--c-sound)" d="M1060 470 C 1100 520 1100 560 1070 610" fill="none" stroke-opacity=".25" stroke-dasharray="4 6"/><ellipse style="fill:var(--c-sound)" cx="1150" cy="525" rx="70" ry="85" fill-opacity=".05"/>
+          <circle style="fill:var(--m-fill);stroke:var(--c-ideas)" cx="330" cy="575" r="38" stroke-width="2"/><path style="stroke:var(--c-ideas)" d="M330 537 L330 613 M292 575 L368 575" stroke-opacity=".35"/>
+          <circle cx="900" cy="575" r="56" fill="url(#glow)"/><circle style="fill:var(--m-fill);stroke:var(--c-craft)" cx="900" cy="575" r="26" stroke-width="2"/>
+          <rect style="fill:var(--m-fill);stroke:var(--c-craft)" x="1000" y="650" width="120" height="58" stroke-opacity=".7" stroke-dasharray="3 3"/>
         </g>
         <!-- Дорожки -->
         <g class="paths">${EDGES.map(([a, b]) => `<path d="M${NODES[a]} L${NODES[b]}"/>`).join('')}</g>

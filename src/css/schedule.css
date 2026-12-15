@@ -1,5 +1,5 @@
 /* ─────────────  Расписание  ───────────── */
-.s-bar { position: sticky; top: var(--hdr); z-index: 20; background: rgba(12, 14, 19, 0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.s-bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--hdr-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .s-days { display: grid; grid-template-columns: repeat(3, 1fr); }
 .s-day { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 18px 12px; background: none; border: 0; border-right: 1px solid var(--line); cursor: pointer; text-align: left; position: relative; color: var(--bone-3); transition: color 0.2s, background 0.2s; }
 .s-day:first-child { padding-left: 0; }
@@ -55,7 +55,7 @@
 .sg-hour span { position: absolute; top: -7px; font-size: 11.5px; color: var(--bone-3); }
 .sg-hour.gap span { top: 12px; letter-spacing: 0.2em; }
 .sg-line { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
-.sg-line.gap { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(237, 228, 211, 0.05) 6px 7px); }
+.sg-line.gap { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
 .sg-slot { position: absolute; left: 0; right: 0; padding: 2px 0; }
 .sg-slot.short .ev-who, .sg-slot.short .ev-tags, .sg-slot.short .ev-meta { display: none; }
 .sg-slot.short .ev { gap: 3px; padding-top: 7px; }
