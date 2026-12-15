@@ -1,6 +1,6 @@
 /* ─────────────  Расписание  ───────────── */
 .s-bar { position: sticky; top: var(--hdr); z-index: 20; background: rgba(12, 14, 19, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.s-days { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.s-days { display: grid; grid-template-columns: repeat(3, 1fr); }
 .s-day { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 18px 12px; background: none; border: 0; border-right: 1px solid var(--line); cursor: pointer; text-align: left; position: relative; color: var(--bone-3); transition: color 0.2s, background 0.2s; }
 .s-day:first-child { padding-left: 0; }
 .s-day:last-child { border-right: 0; }
@@ -10,7 +10,7 @@
 .s-day[aria-selected='true'] b { color: var(--ember); }
 .s-day[aria-selected='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ember); }
 .s-day:not(:first-child)[aria-selected='true']::after { left: 18px; }
-.s-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 0; flex-wrap: wrap; }
+.s-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .s-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .s-only[aria-pressed='true'] { background: var(--ember); border-color: var(--ember); color: var(--ink); }
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 99px; padding: 3px; }
@@ -77,8 +77,9 @@
   .s-tools { gap: 8px; }
   .s-tools > .f-group { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); width: calc(100% + var(--pad) * 2); scrollbar-width: none; }
   .s-tools > .f-group::-webkit-scrollbar { display: none; }
-  .s-right { width: 100%; }
-  #ics { margin-left: auto; }
+  .s-right { width: 100%; flex-wrap: nowrap; }
+  #ics { margin-left: auto; padding: 0 12px; }
+  #ics .lbl { display: none; }
   .sl-row { grid-template-columns: 1fr; gap: 8px; }
   .sl-time { font-size: 16px; padding: 0; color: var(--ember); }
   .sl-items { grid-template-columns: 1fr; }

@@ -26,6 +26,8 @@ main.innerHTML = `
   <div class="s-days" role="tablist" aria-label="День фестиваля">
     ${DAYS.map((d) => `<button role="tab" class="s-day" data-day="${d.id}" aria-selected="false" aria-controls="board"><span class="mono">${d.label}</span><b>${d.theme}</b></button>`).join('')}
   </div>
+</div></div>
+<div class="wrap">
   <div class="s-tools">
     <div class="f-group" role="group" aria-label="Формат">
       ${Object.entries(KIND_LABEL).map(([k, v]) => `<button class="chip" data-kind="${k}" aria-pressed="false">${v}</button>`).join('')}
@@ -35,10 +37,10 @@ main.innerHTML = `
       <div class="seg" role="group" aria-label="Вид">
         <button data-view="grid" aria-pressed="false">Сетка</button><button data-view="list" aria-pressed="false">Список</button>
       </div>
-      <button class="btn ghost small" id="ics" title="Скачать план в формате .ics">${ICON.dl} В календарь</button>
+      <button class="btn ghost small" id="ics" title="Скачать план в формате .ics" aria-label="Скачать план в календарь">${ICON.dl}<span class="lbl">В календарь</span></button>
     </div>
   </div>
-</div></div>
+</div>
 
 <section class="wrap s-main">
   <div class="s-info" id="info"></div>
