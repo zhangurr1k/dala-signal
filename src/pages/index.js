@@ -1,7 +1,8 @@
-import { initPage, ICON, esc, portrait, plural, money, theme } from '../common.js';
+import { initPage, ICON, esc, portrait, plural, money, theme, rng } from '../common.js';
 import { FEST, DAYS, PEOPLE, SESSIONS, STAGES, TRACKS, personById, stageById, KIND_LABEL, toMin } from '../data.js';
 import { PRICES } from '../pricing.js';
 import { worldSvg } from '../venue.js';
+import { concertSvg } from '../concert.js';
 import '../css/home.css';
 
 const main = document.getElementById('main');
@@ -102,6 +103,21 @@ main.innerHTML = `
   <div class="hl-float" aria-hidden="true"></div>
 </section>
 
+<section class="live wrap" aria-labelledby="live-h">
+  <div class="sec-head reveal">
+    <p class="eyebrow"><b>★</b> Каждый вечер с 17:00</p>
+    <h2 id="live-h">А вечером —<br>концерты у воды</h2>
+  </div>
+  <div class="concert reveal" id="concert">
+    ${concertSvg()}
+    <div class="concert-cap">
+      <span class="mono"><i class="rec"></i> Көкжиек · 21:45</span>
+      <b>QOSHQAR, Ақ Желкен, Qyzyl Tas и ещё 13 артистов</b>
+      <a class="btn small" href="./schedule.html?day=1&view=grid">Вечерняя программа ${ICON.arrow}</a>
+    </div>
+  </div>
+</section>
+
 <section class="venue wrap" aria-labelledby="venue-h">
   <div class="venue-text reveal">
     <p class="eyebrow"><b>04</b> Площадка</p>
@@ -157,6 +173,29 @@ main.innerHTML = `
 
 initPage('index.html');
 
+// ─────────────  Цифры «3 дня · 4 сцены…» отсчитываются при появлении  ─────────────
+const nums = document.querySelector('.manifest-nums');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const bs = [...nums.querySelectorAll('b')];
+  const goal = bs.map((b) => Number(b.textContent));
+  bs.forEach((b) => { b.textContent = '0'; });
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 4);
+      bs.forEach((b, i) => { b.textContent = Math.round(goal[i] * ease); });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { threshold: 0.4 }).observe(nums);
+}
+
+// ─────────────  Концерт оживает, только когда виден (экономим батарею)  ─────────────
+const concert = document.getElementById('concert');
+new IntersectionObserver(([e]) => concert.classList.toggle('playing', e.isIntersecting), { threshold: 0.15 }).observe(concert);
+
 // ─────────────  Обратный отсчёт  ─────────────
 const cd = document.getElementById('countdown');
 const target = new Date(FEST.start).getTime();
@@ -205,39 +244,62 @@ function size() {
 function noise(x, z) {
   return Math.sin(x * 1.7 + z * 0.9) * 0.5 + Math.sin(x * 3.1 - z * 1.3) * 0.25 + Math.sin(x * 7.3 + z * 2.1) * 0.08;
 }
-// Цвета горизонта для двух тем
+// Цвета горизонта для двух тем. «a» — начало (солнце на горизонте), «b» — закат (страница прокручена)
 const PALETTE = {
-  night: { sun: '255,91,35', glow: 0.32, ring: '255,91,35', ground: '#0c0e13', line: '237,228,211', lineA: 0.08 },
-  day: { sky: ['#a7cde2', '#eadfbf'], sun: '246,190,40', glow: 0.45, ring: '214,150,20', ground: '#efe3c4', line: '23,19,13', lineA: 0.1 },
+  night: { skyA: ['#0c0e13', '#0c0e13'], skyB: ['#07080c', '#3a1410'], sunA: [255, 91, 35], sunB: [214, 40, 30], glow: 0.32, ground: '#0c0e13', line: '237,228,211', lineA: 0.08, stars: true },
+  day: { skyA: ['#a7cde2', '#eadfbf'], skyB: ['#4f5f9c', '#f3a25a'], sunA: [246, 190, 40], sunB: [236, 98, 34], glow: 0.45, ground: '#efe3c4', line: '23,19,13', lineA: 0.1, stars: false },
 };
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+// Звёзды: одни и те же точки при каждом кадре
+const STARS = Array.from({ length: 90 }, (_, i) => { const r = rng(i * 7919 + 13); return [r(), r() * 0.9, 0.4 + r() * 1.2, r() * 6.28]; });
+let prog = 0; // 0…1 — насколько прокручен первый экран
+
 function draw(t) {
   ctx.clearRect(0, 0, W, H);
   const horizon = H * 0.56;
   const P = PALETTE[theme.get()];
-  // Небо (днём)
-  if (P.sky) {
-    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-    sky.addColorStop(0, P.sky[0]); sky.addColorStop(1, P.sky[1]);
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon);
+  const k = prog;
+  // Небо: при прокрутке темнеет к закату
+  const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, rgb(mix(hex(P.skyA[0]), hex(P.skyB[0]), k)));
+  sky.addColorStop(1, rgb(mix(hex(P.skyA[1]), hex(P.skyB[1]), k)));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, horizon);
+  // Звёзды проступают по мере заката (ночная тема)
+  if (P.stars) {
+    for (const [x, y, r, ph] of STARS) {
+      const a = (0.12 + k * 0.75) * (0.6 + 0.4 * Math.sin(t / 900 + ph));
+      ctx.fillStyle = `rgba(237,228,211,${a.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x * W, y * horizon, r, 0, 6.28); ctx.fill();
+    }
   }
-  // Солнце-сигнал
-  const sx = W * 0.72, sy = horizon; // солнце садится ровно на линию горизонта
+  // Солнце: стоит на горизонте и садится за него при прокрутке
   const R = Math.min(W, H) * 0.13;
-  const g = ctx.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 3.2);
-  g.addColorStop(0, `rgba(${P.sun},${P.glow})`); g.addColorStop(1, `rgba(${P.sun},0)`);
+  const sun = mix(P.sunA, P.sunB, k);
+  const sx = W * 0.72, sy = horizon - R * 0.32 + k * R * 1.5;
+  const g = ctx.createRadialGradient(sx, horizon, R * 0.2, sx, horizon, R * (3.2 + k * 1.5));
+  g.addColorStop(0, rgb(sun, P.glow * (1 - k * 0.3))); g.addColorStop(1, rgb(sun, 0));
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizon);
-  ctx.fillStyle = `rgb(${P.sun})`;
-  ctx.beginPath(); ctx.arc(sx, sy, R, Math.PI, 0); ctx.fill();
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, horizon); ctx.clip();
+  ctx.fillStyle = rgb(sun);
+  ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.28); ctx.fill();
   // Кольца сигнала
   for (let i = 1; i <= 4; i++) {
-    const k = ((t / 4000 + i / 4) % 1);
-    ctx.strokeStyle = `rgba(${P.ring},${0.4 * (1 - k)})`;
+    const q = ((t / 4000 + i / 4) % 1);
+    ctx.strokeStyle = rgb(sun, 0.4 * (1 - q) * (1 - k * 0.6));
     ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(sx, sy, R + k * R * 2.6, Math.PI, 0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx, sy, R + q * R * 2.6, 0, 6.28); ctx.stroke();
   }
+  ctx.restore();
   // Земля: линии в перспективе
   ctx.fillStyle = P.ground;
   ctx.fillRect(0, horizon, W, H - horizon);
+  // Отблеск солнца на земле
+  const refl = ctx.createRadialGradient(sx, horizon, 0, sx, horizon, R * 2.4);
+  refl.addColorStop(0, rgb(sun, 0.22 * (1 - k))); refl.addColorStop(1, rgb(sun, 0));
+  ctx.fillStyle = refl; ctx.fillRect(0, horizon, W, H - horizon);
   const rows = 34;
   for (let i = 0; i < rows; i++) {
     const z = i / rows;
@@ -260,3 +322,13 @@ new ResizeObserver(() => { size(); draw(performance.now()); }).observe(cv);
 if (reduce) draw(0); else raf = requestAnimationFrame(loop);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
 window.addEventListener('dala:theme', () => draw(performance.now()));
+
+// Прокрутка: солнце садится, надпись разъезжается (кроме режима «меньше движения»)
+const hero = document.querySelector('.hero');
+function onScroll() {
+  if (reduce) return;
+  prog = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.85)));
+  hero.style.setProperty('--p', prog.toFixed(3));
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();

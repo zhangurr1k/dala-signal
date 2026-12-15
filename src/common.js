@@ -238,7 +238,23 @@ export function initPage(current) {
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' })
     : null;
-  const watch = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  // Заголовки выезжают построчно: каждая строка (по <br>) — в своей «щели»
+  document.querySelectorAll('.page-head h1, .sec-head h2, .venue h2, .plan-h h2').forEach((h) => {
+    if (h.dataset.split) return;
+    h.dataset.split = '1';
+    h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((ln, i) => `<span class="sl" style="--i:${i}"><span>${ln}</span></span>`).join('');
+    h.classList.add('split', 'reveal');
+  });
+  const watch = () => {
+    document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
+      // Соседние карточки появляются по очереди
+      if (!el.style.getPropertyValue('--i') && !el.classList.contains('split')) {
+        const sib = [...el.parentElement.children].filter((x) => x.classList.contains('reveal'));
+        if (sib.length > 1) el.style.setProperty('--i', String(sib.indexOf(el) % 8));
+      }
+      io ? io.observe(el) : el.classList.add('in');
+    });
+  };
   watch();
   return { watch };
 }
