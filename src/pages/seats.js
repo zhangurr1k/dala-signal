@@ -84,7 +84,8 @@ main.innerHTML = `
     <p class="hall-hint mono">Нажмите на место, чтобы выбрать · до ${PRICES.maxSeats} мест в заказе${matchMedia('(pointer: coarse)').matches ? ' · схему можно прокручивать вбок' : ' · клавиатура: Tab на схему, стрелки, пробел'}</p>
   </div>
 
-  <aside class="order" aria-labelledby="ord-h">
+  <button class="m-cart" id="mCart" type="button" hidden><span id="mCartTxt"></span><b>К оформлению ${ICON.arrow}</b></button>
+  <aside class="order" id="order" aria-labelledby="ord-h">
     <div class="order-in">
       <div class="order-h"><h2 id="ord-h">Ваш заказ</h2><span class="mono" id="ordDays"></span></div>
       <ul class="o-seats" id="oSeats"></ul>
@@ -157,6 +158,9 @@ function renderOrder() {
   ].join('') : '';
   $('#buy span').textContent = q.lines.length ? `Оформить за ${money(q.total)}` : 'Оформить билеты';
   $('#buy').disabled = !q.lines.length;
+  cart.n = q.lines.length;
+  $('#mCartTxt').innerHTML = `${q.lines.length} ${plural(q.lines.length, 'место', 'места', 'мест')} · <b>${money(q.total)}</b>`;
+  updateCart();
   const pm = $('#promoMsg');
   if (st.promo && !q.validPromo) { pm.textContent = 'Такого промокода нет'; pm.className = 'o-promo-msg bad'; }
   else if (q.promo) { pm.textContent = `Промокод ${q.promo}: скидка ${Math.round(q.promoRate * 100)}%`; pm.className = 'o-promo-msg ok'; }
@@ -165,6 +169,13 @@ function renderOrder() {
 }
 
 function render() { renderHall(); renderOrder(); save(); }
+
+// ─────────────  Плашка заказа внизу экрана (узкие экраны)  ─────────────
+const cart = { n: 0, orderVisible: false };
+function updateCart() { const el = document.getElementById('mCart'); if (el) el.hidden = !cart.n || cart.orderVisible || matchMedia('(min-width: 1101px)').matches; }
+new IntersectionObserver(([e]) => { cart.orderVisible = e.isIntersecting; updateCart(); }, { rootMargin: '0px 0px -30% 0px' }).observe(document.getElementById('order'));
+$('#mCart').addEventListener('click', () => document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+addEventListener('resize', updateCart);
 
 // ─────────────  Выбор места  ─────────────
 function toggleSeat(id) {

@@ -239,6 +239,10 @@ await step('Мобильный экран: меню, фильтры, карта,
   await mp.goto(`${base}/seats.html`);
   await mp.locator('.seat.z-amph:not(.taken)').first().tap();
   assert.equal(await mp.locator('#oSeats li:not(.o-empty)').count(), 1);
+  assert.ok(await mp.locator('#mCart').isVisible(), 'нижняя плашка заказа видна');
+  await mp.click('#mCart');
+  await mp.waitForTimeout(800);
+  assert.ok(await mp.locator('#mCart').isHidden(), 'плашка прячется, когда заказ на экране');
   for (const p of ['index', 'lineup', 'schedule', 'map', 'seats', 'tickets']) {
     await mp.goto(`${base}/${p}.html`);
     const over = await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
