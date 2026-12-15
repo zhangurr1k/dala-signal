@@ -59,7 +59,7 @@ input[type='range']::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .paths path { stroke: #ede4d3; stroke-opacity: 0.22; stroke-width: 7; stroke-linecap: round; fill: none; }
 .route { fill: none; stroke: var(--ember); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 9; animation: march 0.9s linear infinite; filter: drop-shadow(0 0 6px rgba(255, 91, 35, 0.6)); }
 @keyframes march { to { stroke-dashoffset: -19; } }
-.pt { cursor: pointer; transition: opacity 0.25s; }
+.pt { cursor: pointer; transition: opacity 0.25s; transform: translate(var(--x), var(--y)) scale(var(--k, 1)); }
 .pt-dot { fill: #0c0e13; stroke-width: 2; transition: r 0.2s; }
 .pt-g { text-anchor: middle; font-family: var(--f-mono); font-weight: 600; pointer-events: none; }
 .pt-l { font-family: var(--f-body); font-size: 15px; font-weight: 600; fill: var(--bone); paint-order: stroke; stroke: #0a0c10; stroke-width: 5px; pointer-events: none; }

@@ -81,7 +81,7 @@ main.innerHTML = `
         <path d="M-800 880 C 200 850 600 900 1000 880 S 1900 850 2400 890" fill="none" stroke="#ede4d3" stroke-opacity=".12" stroke-dasharray="2 6"/>
         <text x="160" y="985" class="m-water-lbl">НАБЕРЕЖНАЯ</text>
         <text x="1300" y="140" class="m-water-lbl">ЕСИЛЬ</text>
-        <text x="140" y="300" class="m-water-lbl">ЕСИЛЬ</text>
+        <text x="230" y="250" class="m-water-lbl">ЕСИЛЬ</text>
         <!-- Остров -->
         <path id="island" d="M190 470 C 170 330 330 210 520 190 C 680 170 760 140 900 160 C 1100 185 1260 240 1360 360 C 1450 470 1420 610 1300 690 C 1180 770 1000 760 860 770 C 700 780 560 760 420 700 C 270 640 205 580 190 470Z" fill="#12151c" stroke="#ede4d3" stroke-opacity=".55" stroke-width="1.5"/>
         ${[1, 2, 3].map((i) => `<path d="M${190 + i * 22} 470 C ${170 + i * 22} ${330 + i * 14} ${330 + i * 6} ${210 + i * 20} 520 ${190 + i * 22} C 680 ${170 + i * 22} 760 ${140 + i * 24} 900 ${160 + i * 22} C 1100 ${185 + i * 22} ${1260 - i * 14} ${240 + i * 22} ${1360 - i * 22} ${360 + i * 12}" fill="none" stroke="#ede4d3" stroke-opacity=".06"/>`).join('')}
@@ -104,7 +104,7 @@ main.innerHTML = `
         <path id="route" class="route" d=""/>
         <!-- Точки -->
         <g id="pts">${POINTS.map((p) => `
-          <g class="pt l-${p.layer}" data-id="${p.id}" transform="translate(${p.x} ${p.y})" tabindex="-1">
+          <g class="pt l-${p.layer}" data-id="${p.id}" style="--x:${p.x}px;--y:${p.y}px" tabindex="-1">
             ${p.layer === 'stage' ? '<circle class="pt-live" r="30"/>' : ''}
             <circle class="pt-dot" r="${p.layer === 'stage' ? 19 : 14}"/>
             <text class="pt-g" dy="${p.glyph.length > 1 ? 4 : 5}" font-size="${p.glyph.length > 1 ? 10 : 14}">${p.glyph}</text>
@@ -138,7 +138,12 @@ initPage('map.html');
 const svg = $('#map');
 const FULL = { x: 150, y: 120, w: 1320, h: 860 };
 let vb = { ...FULL };
-const apply = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+// Значки держат примерно одинаковый экранный размер при любом масштабе
+const apply = () => {
+  svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const px = svg.clientWidth || 1;
+  svg.style.setProperty('--k', Math.min(2.2, Math.max(0.85, vb.w / px)).toFixed(3));
+};
 const clamp = () => {
   vb.w = Math.min(Math.max(vb.w, 280), 2000); vb.h = vb.w * (FULL.h / FULL.w);
   vb.x = Math.min(Math.max(vb.x, -300), 1600 - vb.w + 300); vb.y = Math.min(Math.max(vb.y, -200), 1000 - vb.h + 200);
@@ -365,7 +370,13 @@ main.addEventListener('click', (e) => {
 $('#tRange').addEventListener('input', (e) => { st.t = Number(e.target.value); render(); });
 
 // Старт
-fitAspect(); vb = { ...FULL }; apply();
-new ResizeObserver(() => { const was = { ...FULL }; fitAspect(); if (Math.abs(was.w - vb.w) < 1) { vb = { ...FULL }; apply(); } }).observe(svg);
+fitAspect();
+// На узком вертикальном экране сразу чуть ближе к центру острова
+const startView = () => {
+  if (svg.clientHeight > svg.clientWidth) { const w = FULL.w * 0.9, h = FULL.h * 0.9; return { x: 805 - w / 2, y: 500 - h / 2, w, h }; }
+  return { ...FULL };
+};
+vb = startView(); apply();
+new ResizeObserver(() => { fitAspect(); apply(); }).observe(svg);
 render();
 if (st.sel && P[st.sel]) requestAnimationFrame(() => focusPoint(P[st.sel]));
