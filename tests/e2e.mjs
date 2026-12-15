@@ -5,6 +5,14 @@ import { chromium, devices } from 'playwright';
 import assert from 'node:assert/strict';
 import { startServer } from './serve.mjs';
 import { quote } from '../src/pricing.js';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
+
+// Читает QR-код со скриншота элемента — как это сделал бы сканер на входе
+async function readQr(locator) {
+  const png = PNG.sync.read(await locator.screenshot());
+  return jsQR(new Uint8ClampedArray(png.data), png.width, png.height)?.data ?? null;
+}
 
 let base = process.argv.find((a) => a.startsWith('http'));
 let srv;
@@ -180,12 +188,15 @@ await step('Билеты: QR, «показать на входе», PNG, сох�
   assert.equal(await page.locator('#tixCount b').innerText(), String(ticketCount));
   await page.click('.ticket >> nth=0 >> [data-act="show"]');
   await page.waitForSelector('.sheet.open .gate-qr svg');
+  await page.waitForTimeout(450);
+  assert.match(await readQr(page.locator('.gate-qr')), /^DALA27\|/);
   await page.keyboard.press('Escape');
   await page.waitForSelector('.sheet', { state: 'detached' });
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('.ticket >> nth=0 >> [data-act="png"]')]);
   assert.match(dl.suggestedFilename(), /^DS27-.+\.png$/);
-  // QR действительно читается: декодируем через встроенный BarcodeDetector нельзя в headless, проверяем полезную нагрузку
+  // QR действительно читается сканером, и в нём ровно данные билета
   const qr = await page.locator('.t-qr').first().getAttribute('data-qr');
+  assert.equal(await readQr(page.locator('.ticket').first().locator('.t-stub')), qr);
   assert.match(qr, /^DALA27\|DS27-[A-Z0-9]{6}-[А-Я]\d+\|D123\|[А-Я]-\d+\|[A-Z0-9]{10}$/);
   // купленное место занято на схеме
   const seat = qr.split('|')[3];

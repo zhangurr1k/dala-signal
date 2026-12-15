@@ -12,7 +12,9 @@
     "deploy": "bash scripts/deploy.sh"
   },
   "devDependencies": {
+    "jsqr": "^1.4.0",
     "playwright": "^1.66.0",
+    "pngjs": "^7.0.0",
     "vite": "^8.4.3"
   },
   "dependencies": {
